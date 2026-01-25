@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  transition: background-image 0.6s ease, background-color 0.6s ease;
+}
+
+body[data-theme="day"] {
+  background-image: linear-gradient(rgba(15, 23, 42, 0.85), rgba(6, 78, 59, 0.85)), url("/images/day1.png");
+}
+
+body[data-theme="night"] {
+  background-image: linear-gradient(rgba(2, 6, 23, 0.94), rgba(2, 6, 23, 0.96)), url("/images/dark2.png");
+}
+
+@keyframes slideLoop {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.slide-track {
+  display: inline-flex;
+  gap: 1.5rem;
+  min-width: 200%;
+  animation: slideLoop 20s linear infinite;
+}
+
+.slide-track.reverse {
+  animation-direction: reverse;
+}
