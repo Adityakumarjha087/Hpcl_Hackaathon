@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HPCL Marine Logistics Dashboard
 
-## Getting Started
+**Live site:** https://hpcl-hackaathon.vercel.app
 
-First, run the development server:
+A hackathon concept site for HPCL crude-oil logistics: it walks through the oil-flow journey,
+explains why under-utilised ports cost money, and presents a dashboard-style view of port
+capacity vs. usage, landed cost per route, a Google Maps port network and port-to-refinery
+recommendations. Built with Next.js 16, React 19, Tailwind CSS v4 and Framer Motion.
+
+## Screenshots
+
+| Light | Dark |
+| --- | --- |
+| ![Home, light theme](docs/screenshots/home-light.png) | ![Home, dark theme](docs/screenshots/home-dark.png) |
+| ![Dashboard cards, light theme](docs/screenshots/dashboard-light.png) | ![Dashboard cards, dark theme](docs/screenshots/dashboard-dark.png) |
+
+<img src="docs/screenshots/home-mobile.png" alt="Home page on a phone" width="260">
+
+## Features
+
+- Port list with capacity, usage, landed cost and an Overloaded / Warm / Underused badge
+- Route economics tables per crude grade, refinery allocation cards
+- Google Maps port network with utilisation-coloured markers (needs an API key)
+- Dark/light theme toggle (follows the OS by default, remembers your choice), responsive down to 360px
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+npm run dev        # http://localhost:3000
+npm run lint
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Optional: put `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=<key>` in `.env.local` to render the map.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How it works
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See [WORKFLOW.md](WORKFLOW.md) for the architecture, data model and deployment.
