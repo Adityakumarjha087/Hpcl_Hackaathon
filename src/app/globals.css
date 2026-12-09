@@ -1,8 +1,102 @@
 @import "tailwindcss";
 
+/*
+ * Themes
+ * The page uses Tailwind's palette classes directly (bg-white, text-slate-600, blue-*).
+ * Instead of rewriting every class, each theme remaps the palette variables those classes
+ * read. Light = white + green, dark = true black with emerald / cyan / violet accents.
+ */
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #052e16;
+  --brand: #15803d;
+  --brand-ink: #052e16;
+  --surface: rgba(255, 255, 255, 0.72);
+  --border-soft: #bbf7d0;
+  --shadow-card: 0 1px 2px rgba(5, 46, 22, 0.06), 0 6px 16px rgba(5, 46, 22, 0.06), 0 18px 44px rgba(22, 163, 74, 0.12);
+  --shadow-card-hover: 0 2px 4px rgba(5, 46, 22, 0.08), 0 14px 28px rgba(5, 46, 22, 0.1), 0 34px 70px rgba(22, 163, 74, 0.2);
+  --glow-1: rgba(34, 197, 94, 0.22);
+  --glow-2: rgba(134, 239, 172, 0.3);
+  --glow-3: rgba(16, 185, 129, 0.16);
+
+  /* blue -> green */
+  --color-blue-50: #f0fdf4;
+  --color-blue-100: #dcfce7;
+  --color-blue-200: #bbf7d0;
+  --color-blue-300: #86efac;
+  --color-blue-500: #22c55e;
+  --color-blue-600: #16a34a;
+  --color-blue-700: #15803d;
+  --color-blue-800: #166534;
+  --color-blue-900: #14532d;
+  /* neutral text -> deep green tints */
+  --color-gray-900: #052e16;
+  --color-gray-700: #14532d;
+  --color-gray-600: #166534;
+  --color-gray-100: #dcfce7;
+  --color-slate-900: #052e16;
+  --color-slate-800: #052e16;
+  --color-slate-700: #14532d;
+  --color-slate-600: #166534;
+  --color-slate-500: #3f6212;
+  --color-slate-400: #4d7c0f;
+  --color-slate-300: #bbf7d0;
+  --color-slate-200: #bbf7d0;
+  --color-slate-100: #dcfce7;
+  --color-slate-50: #f0fdf4;
+  color-scheme: light;
+}
+
+html.dark {
+  --background: #000000;
+  --foreground: #ffffff;
+  --brand: #10b981;
+  --brand-ink: #ffffff;
+  --surface: #0a0a0a;
+  --border-soft: #262626;
+  --shadow-card: 0 0 0 1px #262626, 0 10px 30px rgba(0, 0, 0, 0.6);
+  --shadow-card-hover: 0 0 0 1px rgba(16, 185, 129, 0.55), 0 18px 44px rgba(16, 185, 129, 0.16);
+  --glow-1: rgba(16, 185, 129, 0.1);
+  --glow-2: rgba(34, 211, 238, 0.07);
+  --glow-3: rgba(167, 139, 250, 0.08);
+
+  --color-blue-50: #0a0a0a;
+  --color-blue-100: #111111;
+  --color-blue-200: #a7f3d0;
+  --color-blue-300: #6ee7b7;
+  --color-blue-500: #10b981;
+  --color-blue-600: #10b981;
+  --color-blue-700: #34d399;
+  --color-blue-800: #0a0a0a;
+  --color-blue-900: #000000;
+  --color-gray-900: #ffffff;
+  --color-gray-700: #e5e5e5;
+  --color-gray-600: #a3a3a3;
+  --color-gray-100: #262626;
+  --color-slate-900: #ffffff;
+  --color-slate-800: #f5f5f5;
+  --color-slate-700: #d4d4d4;
+  --color-slate-600: #a3a3a3;
+  --color-slate-500: #a3a3a3;
+  --color-slate-400: #8a8a8a;
+  --color-slate-300: #404040;
+  --color-slate-200: #262626;
+  --color-slate-100: #111111;
+  --color-slate-50: #0a0a0a;
+  --color-red-50: #1a0808;
+  --color-red-800: #fca5a5;
+  --color-orange-100: #2a1606;
+  --color-emerald-100: #052e1c;
+  color-scheme: dark;
+}
+
+/* Google Maps info windows are always white: keep their original dark text */
+html.dark .gm-style {
+  --color-slate-900: #0f172a;
+  --color-slate-600: #475569;
+  --color-slate-500: #64748b;
+  --color-slate-200: #e2e8f0;
+  --color-slate-100: #f1f5f9;
 }
 
 @theme inline {
@@ -12,30 +106,89 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
-  transition: background-image 0.6s ease, background-color 0.6s ease;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-body[data-theme="day"] {
-  background-image: linear-gradient(rgba(15, 23, 42, 0.85), rgba(6, 78, 59, 0.85)), url("/images/day1.png");
+/* Arbitrary brand colours used in page.tsx */
+.text-\[\#1458a5\] { color: var(--brand) !important; }
+.text-\[\#042449\] { color: var(--brand-ink) !important; }
+.bg-\[\#1458a5\] { background-color: var(--brand) !important; }
+.from-\[\#1458a5\] { --tw-gradient-from: var(--brand) !important; }
+
+/* Page surfaces */
+.min-h-screen.bg-white { background-color: transparent !important; }
+header.bg-white {
+  background-color: color-mix(in srgb, var(--background) 82%, transparent) !important;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-soft);
+}
+main .bg-white,
+main .bg-white\/80 {
+  background-color: var(--surface) !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-card);
+  border-color: var(--border-soft);
+}
+html.dark main .bg-white,
+html.dark main .bg-white\/80 {
+  border: 1px solid #262626;
+}
+html.dark .bg-blue-700 { background-color: #10b981 !important; color: #000 !important; }
+html.dark .hover\:bg-blue-800:hover { background-color: #34d399 !important; }
+html.dark .hover\:bg-blue-50:hover { background-color: #111 !important; }
+html.dark .bg-gradient-to-r.from-blue-800 { border-bottom: 1px solid #262626; }
+html.dark .text-blue-100 { color: #a3a3a3; }
+
+/* Cards that lift and tilt slightly on hover */
+.card-3d {
+  transform: perspective(900px) rotateX(0) rotateY(0) translateZ(0);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+}
+.card-3d:hover {
+  transform: perspective(900px) rotateX(4deg) rotateY(-4deg) translateZ(14px) translateY(-6px);
+  box-shadow: var(--shadow-card-hover) !important;
 }
 
-body[data-theme="night"] {
-  background-image: linear-gradient(rgba(2, 6, 23, 0.94), rgba(2, 6, 23, 0.96)), url("/images/dark2.png");
+/* Theme toggle */
+.theme-toggle {
+  border-color: var(--border-soft);
+  background: var(--surface);
+  color: var(--brand);
+  --tw-ring-color: var(--brand);
+}
+.theme-toggle:hover { color: var(--brand-ink); }
+.theme-toggle .icon-sun { display: none; }
+html.dark .theme-toggle .icon-sun { display: block; }
+html.dark .theme-toggle .icon-moon { display: none; }
+
+/* Slowly drifting soft glow behind the page */
+.bg-glow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.bg-glow span {
+  position: absolute;
+  width: 42vmax;
+  height: 42vmax;
+  border-radius: 9999px;
+  filter: blur(70px);
+}
+.bg-glow span:nth-child(1) { background: var(--glow-1); top: -12vmax; left: -10vmax; animation: blob-drift 22s ease-in-out infinite; }
+.bg-glow span:nth-child(2) { background: var(--glow-2); top: 35%; right: -14vmax; animation: blob-drift 28s ease-in-out infinite reverse; }
+.bg-glow span:nth-child(3) { background: var(--glow-3); bottom: -16vmax; left: 25%; animation: blob-drift 34s ease-in-out infinite; }
+@keyframes blob-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(6vmax, 4vmax, 0) scale(1.08); }
+  66% { transform: translate3d(-4vmax, 6vmax, 0) scale(0.94); }
 }
 
 @keyframes slideLoop {
@@ -56,4 +209,28 @@ body[data-theme="night"] {
 
 .slide-track.reverse {
   animation-direction: reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .card-3d:hover { transform: none; }
+}
+
+/* The HPCL logo has dark lettering: give it a light plate in dark mode */
+html.dark header a img {
+  background: #ffffff;
+  border-radius: 0.75rem;
+  padding: 0.35rem 0.6rem;
+}
+
+/* The map placeholder text was written for a dark panel */
+html:not(.dark) main .text-red-100,
+html:not(.dark) main .text-red-200,
+html:not(.dark) main .text-red-200\/80 {
+  color: #991b1b;
 }

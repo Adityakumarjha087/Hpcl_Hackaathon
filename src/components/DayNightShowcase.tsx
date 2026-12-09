@@ -33,7 +33,9 @@ const modeCopy = {
 } as const;
 
 export function DayNightShowcase() {
-  const { theme, setTheme } = useThemeMode();
+  const { theme: colorTheme, setTheme: setColorTheme } = useThemeMode();
+  const theme = colorTheme === "dark" ? "night" : "day";
+  const setTheme = (mode: "day" | "night") => setColorTheme(mode === "night" ? "dark" : "light");
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const activeImages = theme === "day" ? dayImages : nightImages;

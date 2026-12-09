@@ -1,8 +1,8 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useMemo, useSyncExternalStore } from "react";
 
-type Theme = "day" | "night";
+type Theme = "light" | "dark";
 
 type ThemeContextValue = {
   theme: Theme;
@@ -12,25 +12,36 @@ type ThemeContextValue = {
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
-const prefersDark = () => {
-  if (typeof window === "undefined") return false;
-  return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+// The initial class on <html> is set before first paint by the inline script in layout.tsx,
+// so the DOM is the source of truth and React just follows it.
+const readTheme = (): Theme =>
+  document.documentElement.classList.contains("dark") ? "dark" : "light";
+
+const subscribe = (onChange: () => void) => {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => observer.disconnect();
+};
+
+const applyTheme = (mode: Theme) => {
+  const root = document.documentElement;
+  root.classList.remove("light", "dark");
+  root.classList.add(mode);
+  try {
+    localStorage.setItem("theme", mode);
+  } catch {
+    // storage blocked: the theme still applies for this visit
+  }
 };
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(() => (prefersDark() ? "night" : "day"));
-
-  useEffect(() => {
-    const root = document.documentElement;
-    root.dataset.theme = theme;
-    document.body?.setAttribute("data-theme", theme);
-  }, [theme]);
+  const theme = useSyncExternalStore<Theme>(subscribe, readTheme, () => "light");
 
   const value = useMemo<ThemeContextValue>(
     () => ({
       theme,
-      toggleTheme: () => setThemeState((prev) => (prev === "day" ? "night" : "day")),
-      setTheme: (mode: Theme) => setThemeState(mode),
+      toggleTheme: () => applyTheme(readTheme() === "dark" ? "light" : "dark"),
+      setTheme: applyTheme,
     }),
     [theme],
   );

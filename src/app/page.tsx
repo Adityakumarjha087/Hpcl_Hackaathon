@@ -5,6 +5,7 @@ import Link from "next/link";
 
 import { PortMap } from "@/components/PortMap";
 import PortRouteAnalytics from "@/components/PortRouteAnalytics";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import {
   dashboardAnswers,
   oilFlowStages,
@@ -71,6 +72,7 @@ export default function Home() {
               </div>
             </Link>
             
+            <div className="flex items-center gap-6">
             <nav className="hidden lg:block">
               <ul className="flex space-x-8">
                 {navItems.map((item) => (
@@ -96,6 +98,8 @@ export default function Home() {
                 ))}
               </ul>
             </nav>
+            <ThemeToggle />
+            </div>
           </div>
         </div>
       </header>
@@ -127,7 +131,7 @@ export default function Home() {
         <section className="mb-16">
           <div className="grid md:grid-cols-2 gap-8 mb-12">
             {/* Left Column - Oil Flow */}
-            <div className="bg-white p-8 rounded-xl shadow-sm border border-gray-100">
+            <div className="card-3d bg-white p-8 rounded-xl shadow-sm border border-gray-100">
               <h2 className="text-2xl font-bold text-gray-900 mb-6">The Oil Flow Journey</h2>
               <div className="space-y-6">
                 <div className="flex items-start">
@@ -157,7 +161,7 @@ export default function Home() {
             </div>
 
             {/* Right Column - Challenges */}
-            <div className="bg-white p-8 rounded-xl shadow-sm border border-gray-100">
+            <div className="card-3d bg-white p-8 rounded-xl shadow-sm border border-gray-100">
               <h2 className="text-2xl font-bold text-gray-900 mb-6">The Optimization Challenge</h2>
               <div className="space-y-4">
                 <div className="p-4 bg-red-50 rounded-lg border-l-4 border-red-500">
@@ -191,7 +195,7 @@ export default function Home() {
             <h2 className="text-2xl font-bold text-gray-900 mb-8 text-center">How Our Dashboard Solves These Challenges</h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               {/* Card 1 */}
-              <div className="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+              <div className="card-3d bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow">
                 <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
                   <span className="text-2xl">1️⃣</span>
                 </div>
@@ -200,7 +204,7 @@ export default function Home() {
               </div>
 
               {/* Card 2 */}
-              <div className="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+              <div className="card-3d bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow">
                 <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
                   <span className="text-2xl">2️⃣</span>
                 </div>
@@ -209,7 +213,7 @@ export default function Home() {
               </div>
 
               {/* Card 3 */}
-              <div className="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+              <div className="card-3d bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow">
                 <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
                   <span className="text-2xl">3️⃣</span>
                 </div>
@@ -218,7 +222,7 @@ export default function Home() {
               </div>
 
               {/* Card 4 */}
-              <div className="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+              <div className="card-3d bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow">
                 <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
                   <span className="text-2xl">4️⃣</span>
                 </div>
@@ -248,7 +252,7 @@ export default function Home() {
 
         <section className="grid gap-6 rounded-3xl bg-white p-8 shadow-md lg:grid-cols-4">
           {oilFlowStages.map((stage, index) => (
-            <div key={stage.label} className="rounded-2xl border border-slate-100 p-5">
+            <div key={stage.label} className="card-3d rounded-2xl border border-slate-100 p-5">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#1458a5]">Stage {index + 1}</p>
               <h3 className="mt-3 text-lg font-semibold text-[#042449]">{stage.label}</h3>
               <p className="mt-2 text-sm text-slate-600">{stage.description}</p>
@@ -335,7 +339,7 @@ export default function Home() {
 
           <div className="mt-8 grid gap-6 lg:grid-cols-4">
             {dashboardAnswers.map((answer) => (
-              <div key={answer.question} className="rounded-2xl border border-slate-100 bg-white/80 p-6 shadow-sm">
+              <div key={answer.question} className="card-3d rounded-2xl border border-slate-100 bg-white/80 p-6 shadow-sm">
                 <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#1458a5]">
                   {answer.question}
                 </p>
@@ -464,7 +468,7 @@ export default function Home() {
           </div>
           <div className="mt-6 grid gap-6 md:grid-cols-2">
             {refineryLinks.map((link) => (
-              <div key={link.refinery} className="rounded-2xl border border-slate-100 bg-white/80 p-6 shadow-sm">
+              <div key={link.refinery} className="card-3d rounded-2xl border border-slate-100 bg-white/80 p-6 shadow-sm">
                 <h3 className="text-lg font-semibold text-[#042449]">{link.refinery}</h3>
                 <p className="text-xs text-slate-500">{link.location}</p>
                 <dl className="mt-4 grid grid-cols-2 gap-4 text-sm text-slate-600">
