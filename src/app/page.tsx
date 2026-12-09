@@ -358,8 +358,8 @@ export default function Home() {
         </section>
 
         <section className="grid gap-6 lg:grid-cols-[3fr_2fr]">
-          <div className="rounded-3xl bg-white p-6 shadow-md">
-            <div className="mb-4 flex items-center justify-between">
+          <div className="min-w-0 rounded-3xl bg-white p-6 shadow-md">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-lg font-semibold text-[#042449]">Port Network Map</h3>
               <span className="text-xs text-slate-500">Google Maps layer (API key required)</span>
             </div>
@@ -367,7 +367,7 @@ export default function Home() {
               <PortMap ports={ports} />
             </div>
           </div>
-          <div className="space-y-4">
+          <div className="min-w-0 space-y-4">
             {ports.map((port) => {
               const utilization = port.utilizationMtpa / port.capacityMtpa;
               const status =
@@ -415,7 +415,7 @@ export default function Home() {
 
         <section className="grid gap-6 rounded-3xl bg-white p-6 shadow-md lg:grid-cols-2">
           {routeComparisons.map((route) => (
-            <div key={route.id} className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
+            <div key={route.id} className="min-w-0 rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="text-xs uppercase tracking-[0.3em] text-[#1458a5]">Route economics</p>
@@ -426,7 +426,7 @@ export default function Home() {
                   Comparing {route.ports.length} Indian ports
                 </span>
               </div>
-              <div className="mt-4 overflow-hidden rounded-xl border border-slate-100">
+              <div className="mt-4 overflow-x-auto rounded-xl border border-slate-100">
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
                     <tr>
