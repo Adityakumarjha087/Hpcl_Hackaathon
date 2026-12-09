@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import Image from "next/image";
+import Link from "next/link";
 
 import { PortMap } from "@/components/PortMap";
 import PortRouteAnalytics from "@/components/PortRouteAnalytics";
@@ -58,7 +59,7 @@ export default function Home() {
       <header className="bg-white shadow-sm sticky top-0 z-10">
         <div className="container mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
-            <a href="/" className="group">
+            <Link href="/" className="group">
               <div className="w-72 h-24 relative transform transition-transform duration-300 group-hover:scale-[1.02]">
                 <Image 
                   src="/images/logo.png" 
@@ -68,7 +69,7 @@ export default function Home() {
                   priority
                 />
               </div>
-            </a>
+            </Link>
             
             <nav className="hidden lg:block">
               <ul className="flex space-x-8">
@@ -106,7 +107,7 @@ export default function Home() {
           <div className="max-w-3xl">
             <p className="text-blue-700 font-semibold text-sm uppercase tracking-wider mb-4">HPCL Marine Logistics</p>
             <h1 className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight mb-6">
-              Optimizing Your Cargo's Journey with Precision
+              Optimizing Your Cargo&apos;s Journey with Precision
             </h1>
             <p className="text-lg text-gray-700 mb-8">
               Streamline your supply chain with our advanced port, route, and refinery optimization solutions.
@@ -161,7 +162,7 @@ export default function Home() {
               <div className="space-y-4">
                 <div className="p-4 bg-red-50 rounded-lg border-l-4 border-red-500">
                   <h3 className="font-semibold text-red-800">Underutilized Ports = Wasted Resources</h3>
-                  <p className="text-sm text-gray-600 mt-1">Example: If a port has capacity for 20 units but only handles 8, that's 60% of potential going unused</p>
+                  <p className="text-sm text-gray-600 mt-1">Example: If a port has capacity for 20 units but only handles 8, that&apos;s 60% of potential going unused</p>
                 </div>
                 <ul className="space-y-3 text-gray-700">
                   <li className="flex items-start">

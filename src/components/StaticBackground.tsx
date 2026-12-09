@@ -1,7 +1,9 @@
 // src/components/StaticBackground.tsx
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
+
+const subscribe = () => () => {};
 import Image from 'next/image';
 
 interface StaticBackgroundProps {
@@ -27,11 +29,8 @@ export default function StaticBackground({
   size = 'cover',
   position = 'center',
 }: StaticBackgroundProps) {
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
+  // true on the client, false during server rendering (avoids a hydration mismatch)
+  const isMounted = useSyncExternalStore(subscribe, () => true, () => false);
 
   if (!isMounted) {
     return null;
