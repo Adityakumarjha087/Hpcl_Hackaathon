@@ -15,7 +15,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "HPCL Marine Logistics Dashboard",
-  description: "Port, route and refinery optimisation dashboard for HPCL crude imports.",
+  description:
+    "Port, route and refinery optimisation dashboard for HPCL crude imports: compare terminals, freight routes and refinery links.",
 };
 
 export default function RootLayout({
@@ -35,11 +36,6 @@ export default function RootLayout({
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <ThemeProvider>
-          <div className="bg-glow" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </div>
           {children}
         </ThemeProvider>
       </body>
