@@ -26,6 +26,8 @@ export type RouteComparison = {
 export type RefineryLink = {
   refinery: string;
   location: string;
+  lat: number;
+  lng: number;
   demandMtpa: number;
   preferredPorts: string[];
   rationale: string;
@@ -218,6 +220,8 @@ export const refineryLinks: RefineryLink[] = [
   {
     refinery: "HPCL Mumbai Refinery",
     location: "Mahul, Maharashtra",
+    lat: 19.0,
+    lng: 72.89,
     demandMtpa: 10.5,
     preferredPorts: ["mumbai", "mangalore"],
     rationale:
@@ -226,6 +230,8 @@ export const refineryLinks: RefineryLink[] = [
   {
     refinery: "HPCL Visakh Refinery",
     location: "Malkapuram, Andhra Pradesh",
+    lat: 17.69,
+    lng: 83.24,
     demandMtpa: 15.0,
     preferredPorts: ["vizag", "paradip"],
     rationale:
@@ -234,6 +240,8 @@ export const refineryLinks: RefineryLink[] = [
   {
     refinery: "HPCL Mittal (Bathinda)",
     location: "Bathinda, Punjab",
+    lat: 30.21,
+    lng: 74.95,
     demandMtpa: 9.0,
     preferredPorts: ["paradip", "mumbai"],
     rationale:
